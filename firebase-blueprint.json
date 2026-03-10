@@ -1,0 +1,81 @@
+{
+  "entities": {
+    "Staff": {
+      "title": "Staff Member",
+      "description": "A staff member of Portsmouth Inns Group",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "department": { "type": "string" },
+        "property": { "type": "string" },
+        "employeeId": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "dob": { "type": "string" },
+        "address": { "type": "string" },
+        "location": { "type": "string" },
+        "joinDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "leave", "inactive"] },
+        "manager": { "type": "string" },
+        "niNumber": { "type": "string" },
+        "shareCode": {
+          "type": "object",
+          "properties": {
+            "code": { "type": "string" },
+            "issued": { "type": "string" },
+            "expires": { "type": "string" },
+            "status": { "type": "string" }
+          }
+        },
+        "emergencyPhone": { "type": "string" },
+        "emergencyRelation": { "type": "string" },
+        "photo": { "type": "string" },
+        "bio": { "type": "string" },
+        "skills": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["name", "role", "property"]
+    },
+    "Document": {
+      "title": "Document",
+      "description": "An uploaded document associated with a staff member",
+      "type": "object",
+      "properties": {
+        "staffId": { "type": "string" },
+        "category": { "type": "string", "enum": ["id_doc", "payslip", "invoice", "attendance"] },
+        "name": { "type": "string" },
+        "size": { "type": "number" },
+        "type": { "type": "string" },
+        "data": { "type": "string" },
+        "date": { "type": "string" }
+      },
+      "required": ["staffId", "category", "name", "data"]
+    },
+    "User": {
+      "title": "User",
+      "description": "A user of the staff portal",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "manager"] }
+      },
+      "required": ["uid", "email"]
+    }
+  },
+  "firestore": {
+    "/staff": {
+      "schema": "Staff",
+      "description": "Collection of staff members"
+    },
+    "/documents": {
+      "schema": "Document",
+      "description": "Collection of uploaded documents"
+    },
+    "/users": {
+      "schema": "User",
+      "description": "Collection of authorized users"
+    }
+  }
+}
